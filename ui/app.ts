@@ -133,7 +133,7 @@ let sawToolInput = false;
 let pollTimer: number | null = null;
 let autoMs = Number(intervalSelect.value) || 120_000;
 
-const app = new App({ name: "Quota", version: "1.0.0" }, {});
+const app = new App({ name: "Quota", version: "1.1.0" }, {});
 
 function resolveLang(locale: string | undefined): Lang {
   return locale?.toLowerCase().startsWith("es") ? "es" : "en";
@@ -149,10 +149,6 @@ function applyLocaleChrome() {
   const manualOption = intervalSelect.querySelector('option[value="0"]');
   if (manualOption) {
     manualOption.textContent = t.manual;
-  }
-  const initialStatus = document.getElementById("initialStatus");
-  if (initialStatus) {
-    initialStatus.textContent = t.checking;
   }
 }
 
@@ -258,9 +254,11 @@ function setLoadingState(loading: boolean) {
 
 function render(data: QuotaPayload | null) {
   if (!data) {
-    contentEl.innerHTML = `<div class="status-box">${escapeHtml(t.checking)}</div>`;
+    contentEl.setAttribute("aria-busy", "true");
     return;
   }
+
+  contentEl.removeAttribute("aria-busy");
 
   if (!data.ok) {
     liveDotEl.className = "live-dot error";
@@ -313,9 +311,6 @@ function render(data: QuotaPayload | null) {
                     ? `<span class="limit-exact">${escapeHtml(exact)}</span>`
                     : ""
                 }
-                <div class="bar-wrap" aria-hidden="true">
-                  <div class="bar-fill" style="width:${pct}%"></div>
-                </div>
               </div>
               <div class="limit-metric">
                 <span class="pct-text">${pct}%<span class="pct-suffix">${escapeHtml(t.pctSuffix)}</span></span>

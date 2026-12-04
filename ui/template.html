@@ -15,14 +15,18 @@
         --qm-surface-dark: #1c1d21;
         --qm-surface-hover-light: #eceef2;
         --qm-surface-hover-dark: #26282e;
-        --qm-border-light: rgba(15, 23, 42, 0.12);
-        --qm-border-dark: rgba(255, 255, 255, 0.1);
+        --qm-border-light: rgba(15, 23, 42, 0.11);
+        --qm-border-dark: rgba(255, 255, 255, 0.09);
+        --qm-divider-light: rgba(15, 23, 42, 0.06);
+        --qm-divider-dark: rgba(255, 255, 255, 0.06);
         --qm-text-light: #16181d;
         --qm-text-dark: #eceef2;
         --qm-muted-light: #5c6370;
         --qm-muted-dark: #9aa0ab;
-        --qm-ring-track-light: rgba(15, 23, 42, 0.12);
-        --qm-ring-track-dark: rgba(255, 255, 255, 0.12);
+        --qm-ring-track-light: rgba(15, 23, 42, 0.13);
+        --qm-ring-track-dark: rgba(255, 255, 255, 0.13);
+        --qm-skel-light: rgba(15, 23, 42, 0.08);
+        --qm-skel-dark: rgba(255, 255, 255, 0.08);
 
         --qm-ok-light: #1f8a4c;
         --qm-ok-dark: #4ade80;
@@ -37,9 +41,11 @@
         --qm-surface: var(--qm-surface-light);
         --qm-surface-hover: var(--qm-surface-hover-light);
         --qm-border: var(--qm-border-light);
+        --qm-divider: var(--qm-divider-light);
         --qm-text: var(--qm-text-light);
         --qm-muted: var(--qm-muted-light);
         --qm-ring-track: var(--qm-ring-track-light);
+        --qm-skel: var(--qm-skel-light);
         --qm-ok: var(--qm-ok-light);
         --qm-warn: var(--qm-warn-light);
         --qm-low: var(--qm-low-light);
@@ -55,9 +61,11 @@
           --qm-surface: var(--qm-surface-dark);
           --qm-surface-hover: var(--qm-surface-hover-dark);
           --qm-border: var(--qm-border-dark);
+          --qm-divider: var(--qm-divider-dark);
           --qm-text: var(--qm-text-dark);
           --qm-muted: var(--qm-muted-dark);
           --qm-ring-track: var(--qm-ring-track-dark);
+          --qm-skel: var(--qm-skel-dark);
           --qm-ok: var(--qm-ok-dark);
           --qm-warn: var(--qm-warn-dark);
           --qm-low: var(--qm-low-dark);
@@ -73,9 +81,11 @@
           --qm-surface: light-dark(var(--qm-surface-light), var(--qm-surface-dark));
           --qm-surface-hover: light-dark(var(--qm-surface-hover-light), var(--qm-surface-hover-dark));
           --qm-border: light-dark(var(--qm-border-light), var(--qm-border-dark));
+          --qm-divider: light-dark(var(--qm-divider-light), var(--qm-divider-dark));
           --qm-text: light-dark(var(--qm-text-light), var(--qm-text-dark));
           --qm-muted: light-dark(var(--qm-muted-light), var(--qm-muted-dark));
           --qm-ring-track: light-dark(var(--qm-ring-track-light), var(--qm-ring-track-dark));
+          --qm-skel: light-dark(var(--qm-skel-light), var(--qm-skel-dark));
           --qm-ok: light-dark(var(--qm-ok-light), var(--qm-ok-dark));
           --qm-warn: light-dark(var(--qm-warn-light), var(--qm-warn-dark));
           --qm-low: light-dark(var(--qm-low-light), var(--qm-low-dark));
@@ -127,14 +137,14 @@
         align-items: center;
         justify-content: space-between;
         gap: 6px;
-        padding: 2px 2px 6px;
+        padding: 2px 2px 7px;
         border-bottom: 1px solid var(--color-border-primary, var(--qm-border));
       }
 
       .title-wrap {
         display: flex;
         align-items: center;
-        gap: 6px;
+        gap: 7px;
         min-width: 0;
       }
 
@@ -208,17 +218,18 @@
         background: var(--color-background-secondary, var(--qm-surface));
         border: 1px solid var(--color-border-primary, var(--qm-border));
         border-radius: 10px;
-        padding: 9px 10px;
+        padding: 10px 11px;
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 4px;
       }
 
       .group-title {
-        font-size: 11.5px;
+        font-size: 12px;
         font-weight: 600;
         color: var(--color-text-primary, var(--qm-text));
         letter-spacing: 0.01em;
+        padding-bottom: 4px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -229,13 +240,21 @@
         align-items: center;
         justify-content: space-between;
         gap: 8px;
-        padding: 4px 5px;
-        margin: 0 -5px;
+        padding: 6px 6px;
+        margin: 0 -6px;
         border-radius: 7px;
+      }
+
+      .limit-row + .limit-row {
+        border-top: 1px solid var(--qm-divider);
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
       }
 
       .limit-row.is-low {
         background: var(--qm-low-bg);
+        border-radius: 7px;
+        border-top-color: transparent;
       }
 
       .limit-info {
@@ -277,7 +296,7 @@
       }
 
       .pct-text {
-        font-size: 12.5px;
+        font-size: 13px;
         font-weight: 600;
         font-variant-numeric: tabular-nums;
         color: var(--color-text-primary, var(--qm-text));
@@ -291,8 +310,8 @@
       }
 
       .ring {
-        width: 20px;
-        height: 20px;
+        width: 21px;
+        height: 21px;
         transform: rotate(-90deg);
         flex-shrink: 0;
       }
@@ -300,12 +319,12 @@
       .ring-track {
         fill: none;
         stroke: var(--qm-ring-track);
-        stroke-width: 3;
+        stroke-width: 2.75;
       }
 
       .ring-fill {
         fill: none;
-        stroke-width: 3;
+        stroke-width: 2.75;
         stroke-linecap: round;
         transition: stroke-dashoffset 250ms ease;
       }
@@ -326,31 +345,43 @@
         color: var(--color-text-danger, var(--qm-low));
       }
 
-      .bar-wrap {
-        width: 100%;
-        height: 3px;
+      /* Loading skeleton matching real card geometry */
+      .skel-bar {
+        display: block;
+        border-radius: 5px;
+        background: var(--qm-skel);
+        animation: pulse 1.3s ease-in-out infinite;
+      }
+
+      .skel-title {
+        width: 58%;
+        height: 12px;
+        margin-bottom: 6px;
+      }
+
+      .skel-label {
+        width: 64%;
+        height: 11px;
+      }
+
+      .skel-sub {
+        width: 44%;
+        height: 9px;
+        margin-top: 4px;
+      }
+
+      .skel-pct {
+        width: 28px;
+        height: 12px;
+      }
+
+      .skel-ring {
+        width: 21px;
+        height: 21px;
         border-radius: 999px;
-        background: var(--qm-ring-track);
-        overflow: hidden;
-        margin-top: 3px;
-      }
-
-      .bar-fill {
-        height: 100%;
-        border-radius: 999px;
-        transition: width 250ms ease;
-      }
-
-      .state-ok .bar-fill {
-        background: var(--color-text-success, var(--qm-ok));
-      }
-
-      .state-warn .bar-fill {
-        background: var(--color-text-warning, var(--qm-warn));
-      }
-
-      .state-low .bar-fill {
-        background: var(--color-text-danger, var(--qm-low));
+        border: 2.75px solid var(--qm-skel);
+        animation: pulse 1.3s ease-in-out infinite;
+        flex-shrink: 0;
       }
 
       .footer {
@@ -418,7 +449,8 @@
           display: inline;
         }
 
-        .ring {
+        .ring,
+        .skel-ring {
           width: 22px;
           height: 22px;
         }
@@ -440,7 +472,6 @@
 
         .group-card {
           padding: 14px 16px;
-          gap: 10px;
         }
 
         .limit-exact {
@@ -463,7 +494,16 @@
           opacity: 1;
         }
         50% {
-          opacity: 0.35;
+          opacity: 0.4;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .live-dot.loading,
+        .refresh-btn.spinning svg,
+        .skel-bar,
+        .skel-ring {
+          animation: none;
         }
       }
     </style>
@@ -489,8 +529,53 @@
         </button>
       </header>
 
-      <section class="groups" id="content" aria-live="polite">
-        <div class="status-box" id="initialStatus">Checking quota…</div>
+      <section class="groups" id="content" aria-live="polite" aria-busy="true">
+        <article class="group-card" aria-hidden="true">
+          <span class="skel-bar skel-title"></span>
+          <div class="limit-row">
+            <div class="limit-info">
+              <span class="skel-bar skel-label"></span>
+              <span class="skel-bar skel-sub"></span>
+            </div>
+            <div class="limit-metric">
+              <span class="skel-bar skel-pct"></span>
+              <span class="skel-ring"></span>
+            </div>
+          </div>
+          <div class="limit-row">
+            <div class="limit-info">
+              <span class="skel-bar skel-label"></span>
+              <span class="skel-bar skel-sub"></span>
+            </div>
+            <div class="limit-metric">
+              <span class="skel-bar skel-pct"></span>
+              <span class="skel-ring"></span>
+            </div>
+          </div>
+        </article>
+        <article class="group-card" aria-hidden="true">
+          <span class="skel-bar skel-title" style="width:72%"></span>
+          <div class="limit-row">
+            <div class="limit-info">
+              <span class="skel-bar skel-label"></span>
+              <span class="skel-bar skel-sub"></span>
+            </div>
+            <div class="limit-metric">
+              <span class="skel-bar skel-pct"></span>
+              <span class="skel-ring"></span>
+            </div>
+          </div>
+          <div class="limit-row">
+            <div class="limit-info">
+              <span class="skel-bar skel-label"></span>
+              <span class="skel-bar skel-sub"></span>
+            </div>
+            <div class="limit-metric">
+              <span class="skel-bar skel-pct"></span>
+              <span class="skel-ring"></span>
+            </div>
+          </div>
+        </article>
       </section>
 
       <footer class="footer">

@@ -1,7 +1,7 @@
 {
   "name": "quota-monitor",
   "displayName": "Quota",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Compact, always-visible side-pane panel in Google Antigravity to monitor remaining 5-hour and weekly usage quotas without consuming tokens.",
   "author": {
     "name": "Nicolas Chicunque",

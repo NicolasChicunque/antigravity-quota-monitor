@@ -23703,7 +23703,7 @@ function formatTextSummary(data) {
 }
 var server = new McpServer({
   name: "quota-monitor",
-  version: "1.0.0"
+  version: "1.1.0"
 });
 server.registerResource(
   "quota-monitor-ui",
