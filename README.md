@@ -28,12 +28,12 @@ Because `dist/` is prebuilt and self-contained, you only need to place the plugi
 
 **Windows (PowerShell):**
 ```powershell
-git clone https://github.com/<your-username>/antigravity-quota-monitor.git "$env:USERPROFILE\.gemini\config\plugins\quota-monitor"
+git clone https://github.com/NicolasChicunque/antigravity-quota-monitor.git "$env:USERPROFILE\.gemini\config\plugins\quota-monitor"
 ```
 
 **macOS / Linux:**
 ```bash
-git clone https://github.com/<your-username>/antigravity-quota-monitor.git ~/.gemini/config/plugins/quota-monitor
+git clone https://github.com/NicolasChicunque/antigravity-quota-monitor.git ~/.gemini/config/plugins/quota-monitor
 ```
 
 ### From a Release `.zip`
@@ -59,7 +59,7 @@ git clone https://github.com/<your-username>/antigravity-quota-monitor.git ~/.ge
 If you want to inspect, modify, or rebuild the bundles yourself:
 
 ```bash
-git clone https://github.com/<your-username>/antigravity-quota-monitor.git
+git clone https://github.com/NicolasChicunque/antigravity-quota-monitor.git
 cd antigravity-quota-monitor
 npm install
 npm run build
