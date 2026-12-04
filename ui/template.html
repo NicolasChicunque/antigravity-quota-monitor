@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Quota</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+
+        --qm-bg-light: #ffffff;
+        --qm-bg-dark: #141416;
+        --qm-surface-light: #f6f7f9;
+        --qm-surface-dark: #1c1d21;
+        --qm-surface-hover-light: #eceef2;
+        --qm-surface-hover-dark: #26282e;
+        --qm-border-light: rgba(15, 23, 42, 0.12);
+        --qm-border-dark: rgba(255, 255, 255, 0.1);
+        --qm-text-light: #16181d;
+        --qm-text-dark: #eceef2;
+        --qm-muted-light: #5c6370;
+        --qm-muted-dark: #9aa0ab;
+        --qm-ring-track-light: rgba(15, 23, 42, 0.12);
+        --qm-ring-track-dark: rgba(255, 255, 255, 0.12);
+
+        --qm-ok-light: #1f8a4c;
+        --qm-ok-dark: #4ade80;
+        --qm-warn-light: #b86e00;
+        --qm-warn-dark: #fbbf24;
+        --qm-low-light: #c92a2a;
+        --qm-low-dark: #f87171;
+        --qm-low-bg-light: rgba(201, 42, 42, 0.08);
+        --qm-low-bg-dark: rgba(248, 113, 113, 0.12);
+
+        --qm-bg: var(--qm-bg-light);
+        --qm-surface: var(--qm-surface-light);
+        --qm-surface-hover: var(--qm-surface-hover-light);
+        --qm-border: var(--qm-border-light);
+        --qm-text: var(--qm-text-light);
+        --qm-muted: var(--qm-muted-light);
+        --qm-ring-track: var(--qm-ring-track-light);
+        --qm-ok: var(--qm-ok-light);
+        --qm-warn: var(--qm-warn-light);
+        --qm-low: var(--qm-low-light);
+        --qm-low-bg: var(--qm-low-bg-light);
+
+        --qm-scroll-track: #eceef2;
+        --qm-scroll-thumb: #9ca3af;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --qm-bg: var(--qm-bg-dark);
+          --qm-surface: var(--qm-surface-dark);
+          --qm-surface-hover: var(--qm-surface-hover-dark);
+          --qm-border: var(--qm-border-dark);
+          --qm-text: var(--qm-text-dark);
+          --qm-muted: var(--qm-muted-dark);
+          --qm-ring-track: var(--qm-ring-track-dark);
+          --qm-ok: var(--qm-ok-dark);
+          --qm-warn: var(--qm-warn-dark);
+          --qm-low: var(--qm-low-dark);
+          --qm-low-bg: var(--qm-low-bg-dark);
+          --qm-scroll-track: #1c1d21;
+          --qm-scroll-thumb: #4b5563;
+        }
+      }
+
+      @supports (color: light-dark(white, black)) {
+        :root {
+          --qm-bg: light-dark(var(--qm-bg-light), var(--qm-bg-dark));
+          --qm-surface: light-dark(var(--qm-surface-light), var(--qm-surface-dark));
+          --qm-surface-hover: light-dark(var(--qm-surface-hover-light), var(--qm-surface-hover-dark));
+          --qm-border: light-dark(var(--qm-border-light), var(--qm-border-dark));
+          --qm-text: light-dark(var(--qm-text-light), var(--qm-text-dark));
+          --qm-muted: light-dark(var(--qm-muted-light), var(--qm-muted-dark));
+          --qm-ring-track: light-dark(var(--qm-ring-track-light), var(--qm-ring-track-dark));
+          --qm-ok: light-dark(var(--qm-ok-light), var(--qm-ok-dark));
+          --qm-warn: light-dark(var(--qm-warn-light), var(--qm-warn-dark));
+          --qm-low: light-dark(var(--qm-low-light), var(--qm-low-dark));
+          --qm-low-bg: light-dark(var(--qm-low-bg-light), var(--qm-low-bg-dark));
+          --qm-scroll-track: light-dark(#eceef2, #1c1d21);
+          --qm-scroll-thumb: light-dark(#9ca3af, #4b5563);
+        }
+      }
+
+      :root {
+        scrollbar-color: var(--qm-scroll-thumb) var(--qm-scroll-track);
+        scrollbar-width: thin;
+      }
+
+      @supports not (scrollbar-color: auto) {
+        :root {
+          scrollbar-width: auto;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+        background: var(--color-background-primary, var(--qm-bg));
+        color: var(--color-text-primary, var(--qm-text));
+        font-family: var(--font-sans, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+        font-size: 13px;
+        line-height: 1.35;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .panel {
+        container-type: inline-size;
+        min-height: 100%;
+        padding: 10px 10px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 2px 2px 6px;
+        border-bottom: 1px solid var(--color-border-primary, var(--qm-border));
+      }
+
+      .title-wrap {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: var(--color-text-success, var(--qm-ok));
+        flex-shrink: 0;
+      }
+
+      .live-dot.loading {
+        background: var(--color-text-warning, var(--qm-warn));
+        animation: pulse 1.1s ease-in-out infinite;
+      }
+
+      .live-dot.error {
+        background: var(--color-text-danger, var(--qm-low));
+      }
+
+      .title {
+        font-size: 12.5px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .refresh-btn {
+        appearance: none;
+        border: 1px solid var(--color-border-primary, var(--qm-border));
+        background: var(--color-background-secondary, var(--qm-surface));
+        color: var(--color-text-primary, var(--qm-text));
+        border-radius: 7px;
+        width: 26px;
+        height: 26px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background-color 120ms ease, border-color 120ms ease;
+      }
+
+      .refresh-btn:hover:not(:disabled) {
+        background: var(--color-background-tertiary, var(--qm-surface-hover));
+      }
+
+      .refresh-btn:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+
+      .refresh-btn svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      .refresh-btn.spinning svg {
+        animation: spin 0.85s linear infinite;
+      }
+
+      .groups {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .group-card {
+        background: var(--color-background-secondary, var(--qm-surface));
+        border: 1px solid var(--color-border-primary, var(--qm-border));
+        border-radius: 10px;
+        padding: 9px 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .group-title {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--color-text-primary, var(--qm-text));
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .limit-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 4px 5px;
+        margin: 0 -5px;
+        border-radius: 7px;
+      }
+
+      .limit-row.is-low {
+        background: var(--qm-low-bg);
+      }
+
+      .limit-info {
+        min-width: 0;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+      }
+
+      .limit-name {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--color-text-secondary, var(--qm-muted));
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .limit-reset {
+        font-size: 11px;
+        color: var(--color-text-tertiary, var(--qm-muted));
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .limit-exact {
+        display: none;
+        font-size: 10.5px;
+        color: var(--color-text-tertiary, var(--qm-muted));
+      }
+
+      .limit-metric {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex-shrink: 0;
+      }
+
+      .pct-text {
+        font-size: 12.5px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: var(--color-text-primary, var(--qm-text));
+      }
+
+      .pct-suffix {
+        font-weight: 400;
+        font-size: 11px;
+        color: var(--color-text-secondary, var(--qm-muted));
+        display: none;
+      }
+
+      .ring {
+        width: 20px;
+        height: 20px;
+        transform: rotate(-90deg);
+        flex-shrink: 0;
+      }
+
+      .ring-track {
+        fill: none;
+        stroke: var(--qm-ring-track);
+        stroke-width: 3;
+      }
+
+      .ring-fill {
+        fill: none;
+        stroke-width: 3;
+        stroke-linecap: round;
+        transition: stroke-dashoffset 250ms ease;
+      }
+
+      .state-ok .ring-fill {
+        stroke: var(--color-text-success, var(--qm-ok));
+      }
+
+      .state-warn .ring-fill {
+        stroke: var(--color-text-warning, var(--qm-warn));
+      }
+
+      .state-low .ring-fill {
+        stroke: var(--color-text-danger, var(--qm-low));
+      }
+
+      .state-low .pct-text {
+        color: var(--color-text-danger, var(--qm-low));
+      }
+
+      .bar-wrap {
+        width: 100%;
+        height: 3px;
+        border-radius: 999px;
+        background: var(--qm-ring-track);
+        overflow: hidden;
+        margin-top: 3px;
+      }
+
+      .bar-fill {
+        height: 100%;
+        border-radius: 999px;
+        transition: width 250ms ease;
+      }
+
+      .state-ok .bar-fill {
+        background: var(--color-text-success, var(--qm-ok));
+      }
+
+      .state-warn .bar-fill {
+        background: var(--color-text-warning, var(--qm-warn));
+      }
+
+      .state-low .bar-fill {
+        background: var(--color-text-danger, var(--qm-low));
+      }
+
+      .footer {
+        margin-top: auto;
+        padding-top: 6px;
+        border-top: 1px solid var(--color-border-primary, var(--qm-border));
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        flex-wrap: wrap;
+        font-size: 11px;
+        color: var(--color-text-tertiary, var(--qm-muted));
+      }
+
+      .updated-text {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .interval-select {
+        border: 1px solid var(--color-border-primary, var(--qm-border));
+        background: var(--color-background-secondary, var(--qm-surface));
+        color: var(--color-text-secondary, var(--qm-muted));
+        border-radius: 6px;
+        padding: 2px 5px;
+        font-size: 11px;
+        font-family: inherit;
+        cursor: pointer;
+      }
+
+      .status-box {
+        background: var(--color-background-secondary, var(--qm-surface));
+        border: 1px solid var(--color-border-primary, var(--qm-border));
+        border-radius: 10px;
+        padding: 12px 10px;
+        font-size: 12px;
+        color: var(--color-text-secondary, var(--qm-muted));
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .status-box.error {
+        border-color: var(--color-border-danger, var(--qm-low));
+        color: var(--color-text-danger, var(--qm-low));
+      }
+
+      .retry-btn {
+        align-self: flex-start;
+        border: 1px solid var(--color-border-primary, var(--qm-border));
+        background: var(--color-background-primary, var(--qm-bg));
+        color: var(--color-text-primary, var(--qm-text));
+        border-radius: 6px;
+        padding: 4px 10px;
+        font-size: 11.5px;
+        cursor: pointer;
+      }
+
+      @container (min-width: 245px) {
+        .panel {
+          padding: 12px 14px 14px;
+        }
+
+        .pct-suffix {
+          display: inline;
+        }
+
+        .ring {
+          width: 22px;
+          height: 22px;
+        }
+      }
+
+      @container (min-width: 440px) {
+        .panel {
+          max-width: 720px;
+          margin: 0 auto;
+          padding: 20px 24px;
+          gap: 14px;
+        }
+
+        .groups {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+          gap: 12px;
+        }
+
+        .group-card {
+          padding: 14px 16px;
+          gap: 10px;
+        }
+
+        .limit-exact {
+          display: block;
+        }
+      }
+
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.35;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="panel" id="panel">
+      <header class="header">
+        <div class="title-wrap">
+          <span class="live-dot loading" id="liveDot" aria-hidden="true"></span>
+          <span class="title" id="panelTitle">Quota</span>
+        </div>
+        <button
+          class="refresh-btn"
+          id="refreshBtn"
+          type="button"
+          title="Refresh now"
+          aria-label="Refresh quota now"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <polyline points="21 3 21 9 15 9" />
+          </svg>
+        </button>
+      </header>
+
+      <section class="groups" id="content" aria-live="polite">
+        <div class="status-box" id="initialStatus">Checking quota…</div>
+      </section>
+
+      <footer class="footer">
+        <span class="updated-text" id="updatedText">Connecting…</span>
+        <select
+          class="interval-select"
+          id="intervalSelect"
+          aria-label="Auto-refresh interval"
+          title="Auto-refresh"
+        >
+          <option value="60000">Auto 1m</option>
+          <option value="120000" selected>Auto 2m</option>
+          <option value="300000">Auto 5m</option>
+          <option value="0">Manual</option>
+        </select>
+      </footer>
+    </main>
+    <script>/*__APP_BUNDLE__*/</script>
+  </body>
+</html>
