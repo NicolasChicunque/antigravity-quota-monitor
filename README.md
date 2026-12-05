@@ -10,10 +10,10 @@
 [![Antigravity](https://img.shields.io/badge/Antigravity-Plugin%20%2B%20MCP%20App-5d5bd6)](https://antigravity.google)
 [![Latest Release](https://img.shields.io/github/v/release/NicolasChicunque/antigravity-quota-monitor?label=Latest%20Release)](https://github.com/NicolasChicunque/antigravity-quota-monitor/releases)
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?logo=node.js&logoColor=white)](package.json)
-[![Built with Vibe Coding](https://img.shields.io/badge/Built%20with-Vibe%20Coding-7c3aed)](#about--support)
+[![Built with AI-Assisted](https://img.shields.io/badge/Built%20with-AI--Assisted-7c3aed)](#about--support)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-[Features](#features) · [Quick Install](#option-1-quick-install-plug--play-no-npm-install) · [Build from Source](#option-2-build-from-source-developers) · [Troubleshooting](#troubleshooting) · [About & Support](#about--support)
+[Features](#features) · [Quick Install](#option-1-quick-install-plug--play-no-npm-install) · [Build](#option-2-build-from-source-developers) · [Troubleshooting](#troubleshooting) · [Support](#about--support)
 
 </div>
 
